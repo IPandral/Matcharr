@@ -1,0 +1,117 @@
+name: Deploy Website (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
+  release:
+    types:
+      - published
+      - edited
+      - released
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: "website/package-lock.json"
+
+      - name: Resolve latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          sanitize() {
+            printf '%s' "$1" | tr -d '\r\n'
+          }
+
+          repo="$(sanitize "$GITHUB_REPOSITORY")"
+          download_url="https://github.com/${repo}/releases/latest"
+
+          version=""
+          name=""
+          published_at=""
+          html_url=""
+
+          if release_json="$(gh api "repos/${repo}/releases/latest" 2>/dev/null)"; then
+            version="$(jq -r '.tag_name // empty' <<< "$release_json" 2>/dev/null || true)"
+            name="$(jq -r '.name // empty' <<< "$release_json" 2>/dev/null || true)"
+            published_at="$(jq -r '.published_at // empty' <<< "$release_json" 2>/dev/null || true)"
+            html_url="$(jq -r '.html_url // empty' <<< "$release_json" 2>/dev/null || true)"
+          fi
+
+          version="$(sanitize "$version")"
+          name="$(sanitize "$name")"
+          published_at="$(sanitize "$published_at")"
+          html_url="$(sanitize "$html_url")"
+
+          if [[ -n "$version" ]]; then
+            if [[ -z "$name" ]]; then
+              name="Matcharr ${version#v}"
+            fi
+            if [[ -z "$html_url" ]]; then
+              html_url="https://github.com/${repo}/releases/tag/${version}"
+            fi
+
+            {
+              printf 'VITE_RELEASE_VERSION=%s\n' "$(sanitize "$version")"
+              printf 'VITE_RELEASE_NAME=%s\n' "$(sanitize "$name")"
+              if [[ -n "$published_at" ]]; then
+                printf 'VITE_RELEASE_DATE=%s\n' "$(sanitize "$published_at")"
+              fi
+              printf 'VITE_RELEASE_URL=%s\n' "$(sanitize "$html_url")"
+              printf 'VITE_DOWNLOAD_URL=%s\n' "$(sanitize "$download_url")"
+            } >> "$GITHUB_ENV"
+          else
+            echo "No latest GitHub Release resolved; using built-in safe defaults."
+          fi
+
+      - name: Install dependencies, verify, and build website
+        working-directory: website
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./website/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

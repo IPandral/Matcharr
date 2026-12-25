@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="amberGlow" cx="18%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#f5b942" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="85%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#3ddc97" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#2a303c" stroke-opacity="0.32" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0d12"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#amberGlow)"/>
+  <rect width="1200" height="630" fill="url(#emeraldGlow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#141821" fill-opacity="0.72" stroke="#2a303c" stroke-width="2"/>
+
+  <!-- Geometric Brand Mark -->
+  <g transform="translate(104, 118)">
+    <rect width="84" height="84" rx="20" fill="#0b0d12" stroke="#2a303c" stroke-width="2"/>
+    <rect x="15" y="21" width="32" height="42" rx="8" transform="rotate(-11 15 21)" fill="#1b202b" stroke="#9da4b3" stroke-width="2.6"/>
+    <rect x="38" y="17" width="32" height="42" rx="8" transform="rotate(11 38 17)" fill="#141821" stroke="#f5b942" stroke-width="2.8"/>
+    <path d="M42 29.5L48 41L42 52.5L36 41L42 29.5Z" fill="#f5b942"/>
+    <circle cx="42" cy="41" r="3.6" fill="#0b0d12"/>
+    <circle cx="60" cy="26" r="4" fill="#3ddc97"/>
+  </g>
+
+  <text x="212" y="174" fill="#f7f7f2" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">Matcharr</text>
+  <rect x="424" y="140" width="218" height="36" rx="18" fill="#1b202b" stroke="#f5b942" stroke-opacity="0.45"/>
+  <text x="444" y="164" fill="#ffd47a" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">SELF-HOSTED · MIT</text>
+
+  <text x="104" y="294" fill="#f7f7f2" font-family="Inter, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-2.4">Swipe together.</text>
+  <text x="104" y="366" fill="#f5b942" font-family="Inter, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-2.4">Match a movie.</text>
+
+  <text x="104" y="432" fill="#9da4b3" font-family="Inter, system-ui, sans-serif" font-size="25" font-weight="500">
+    Plex &amp; Jellyfin movie matching backed by RustyDB over verified TLS.
+  </text>
+
+  <!-- Tech pills -->
+  <g transform="translate(104, 482)" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">
+    <rect width="176" height="44" rx="12" fill="#1b202b" stroke="#2a303c"/>
+    <text x="24" y="28" fill="#f7f7f2">Python 3.15</text>
+
+    <rect x="192" width="176" height="44" rx="12" fill="#1b202b" stroke="#2a303c"/>
+    <text x="216" y="28" fill="#3ddc97">RustyDB TLS</text>
+
+    <rect x="384" width="214" height="44" rx="12" fill="#1b202b" stroke="#2a303c"/>
+    <text x="408" y="28" fill="#ffd47a">Plex + Jellyfin</text>
+
+    <rect x="614" width="222" height="44" rx="12" fill="#1b202b" stroke="#2a303c"/>
+    <text x="638" y="28" fill="#9da4b3">Zero Accounts</text>
+  </g>
+</svg>

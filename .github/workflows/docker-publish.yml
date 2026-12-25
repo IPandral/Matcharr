@@ -6,9 +6,15 @@ on:
       - main
     tags:
       - "v*.*.*"
+    paths-ignore:
+      - "website/**"
+      - ".github/workflows/pages.yml"
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - "website/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 concurrency:
